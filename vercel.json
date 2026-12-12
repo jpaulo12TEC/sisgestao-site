@@ -1,3 +1,25 @@
 {
+  "redirects": [
+    {
+      "source": "/solucoes/varejo",
+      "destination": "/#oferta",
+      "permanent": false
+    },
+    {
+      "source": "/solucoes/personalizadas",
+      "destination": "/#oferta",
+      "permanent": false
+    },
+    {
+      "source": "/solucoes/orgaos-publicos",
+      "destination": "/#oferta",
+      "permanent": false
+    },
+    {
+      "source": "/solucoes/(.*)",
+      "destination": "/#oferta",
+      "permanent": false
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
