@@ -506,7 +506,7 @@ h3 {
 }
 
 .hero-story__track {
-  height: 420vh;
+  height: 460vh;
 }
 
 .hero-story__sticky {
@@ -2724,7 +2724,7 @@ h3 {
 
   /* ——— Hero ——— */
   .hero-story__track {
-    height: 340vh;
+    height: 380vh;
   }
 
   .hero-story__photo {
@@ -3171,7 +3171,7 @@ h3 {
 
 @media (max-width: 640px) {
   .hero-story__track {
-    height: 310vh;
+    height: 350vh;
   }
 
   .hero-story__mast {

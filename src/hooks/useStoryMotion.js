@@ -349,18 +349,19 @@ export function useStoryMotion() {
             heroPhoto.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0) scale(${zoom.toFixed(4)})`;
           }
 
-          // Timeline: tagline com hold longo → logo só depois que ela some
+          // Timeline: tagline → logo+SisGestão (hold longo) → nome some → mast → copy
           const openAt = narrow ? 0.02 : 0.025;
           const openOutAt = narrow ? 0.24 : 0.3;
           const brandAt = narrow ? 0.34 : 0.42;
-          const wordOutAt = narrow ? 0.44 : 0.54;
-          const mastAt = narrow ? 0.5 : 0.6;
-          const copyAt = narrow ? 0.56 : 0.68;
-          const flyAt = narrow ? 0.74 : 0.82;
-          const progressAt = narrow ? 0.78 : 0.88;
+          const wordOutAt = narrow ? 0.6 : 0.68;
+          const mastAt = narrow ? 0.58 : 0.66;
+          const copyAt = narrow ? 0.66 : 0.76;
+          const flyAt = narrow ? 0.8 : 0.86;
+          const progressAt = narrow ? 0.84 : 0.9;
           const openInSpan = narrow ? 0.12 : 0.14;
           const openOutSpan = narrow ? 0.14 : 0.16;
           const brandInSpan = narrow ? 0.14 : 0.16;
+          const wordOutSpan = narrow ? 0.16 : 0.18;
 
           // 1) "Tecnologia personalizada…" só após scroll — não no load
           const openIn = ease(clamp01((p - openAt) / openInSpan));
@@ -420,7 +421,7 @@ export function useStoryMotion() {
             }
 
             const brandIn = ease(clamp01((p - brandAt) / brandInSpan));
-            const wordOut = ease(clamp01((p - wordOutAt) / (narrow ? 0.12 : 0.14)));
+            const wordOut = ease(clamp01((p - wordOutAt) / wordOutSpan));
             // Centro grande → mast (acima do Integre)
             const mastDock = ease(clamp01((p - mastAt) / (narrow ? 0.14 : 0.16)));
             // Depois da copy, S sobe ao header
