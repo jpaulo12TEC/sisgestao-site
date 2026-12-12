@@ -349,19 +349,22 @@ export function useStoryMotion() {
             heroPhoto.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0) scale(${zoom.toFixed(4)})`;
           }
 
-          // Timeline mobile: copy chega mais cedo (menos “tela vazia”)
-          const openAt = narrow ? 0.015 : 0.02;
-          const openOutAt = narrow ? 0.12 : 0.16;
-          const brandAt = narrow ? 0.14 : 0.22;
-          const wordOutAt = narrow ? 0.24 : 0.34;
-          const mastAt = narrow ? 0.3 : 0.4;
-          const copyAt = narrow ? 0.38 : 0.52;
-          const flyAt = narrow ? 0.62 : 0.72;
-          const progressAt = narrow ? 0.68 : 0.78;
+          // Timeline: tagline com hold longo → logo só depois que ela some
+          const openAt = narrow ? 0.02 : 0.025;
+          const openOutAt = narrow ? 0.24 : 0.3;
+          const brandAt = narrow ? 0.34 : 0.42;
+          const wordOutAt = narrow ? 0.44 : 0.54;
+          const mastAt = narrow ? 0.5 : 0.6;
+          const copyAt = narrow ? 0.56 : 0.68;
+          const flyAt = narrow ? 0.74 : 0.82;
+          const progressAt = narrow ? 0.78 : 0.88;
+          const openInSpan = narrow ? 0.12 : 0.14;
+          const openOutSpan = narrow ? 0.14 : 0.16;
+          const brandInSpan = narrow ? 0.14 : 0.16;
 
           // 1) "Tecnologia personalizada…" só após scroll — não no load
-          const openIn = ease(clamp01((p - openAt) / 0.1));
-          const openOut = 1 - ease(clamp01((p - openOutAt) / 0.1));
+          const openIn = ease(clamp01((p - openAt) / openInSpan));
+          const openOut = 1 - ease(clamp01((p - openOutAt) / openOutSpan));
           const openPresence = openIn * openOut;
           if (heroOpening) {
             const openY = (1 - openIn) * 26 + (1 - openOut) * -40;
@@ -379,7 +382,7 @@ export function useStoryMotion() {
           }
 
           if (heroScrollHint) {
-            const hintOut = ease(clamp01(p / (narrow ? 0.06 : 0.08)));
+            const hintOut = ease(clamp01(p / (narrow ? 0.08 : 0.1)));
             const hintOn = 1 - hintOut;
             heroScrollHint.style.opacity = hintOn.toFixed(3);
             heroScrollHint.style.visibility = hintOn < 0.08 ? "hidden" : "visible";
@@ -416,10 +419,10 @@ export function useStoryMotion() {
               heroBrandHeaderScale = markW / brandW;
             }
 
-            const brandIn = ease(clamp01((p - brandAt) / 0.1));
-            const wordOut = ease(clamp01((p - wordOutAt) / 0.1));
+            const brandIn = ease(clamp01((p - brandAt) / brandInSpan));
+            const wordOut = ease(clamp01((p - wordOutAt) / (narrow ? 0.12 : 0.14)));
             // Centro grande → mast (acima do Integre)
-            const mastDock = ease(clamp01((p - mastAt) / (narrow ? 0.12 : 0.14)));
+            const mastDock = ease(clamp01((p - mastAt) / (narrow ? 0.14 : 0.16)));
             // Depois da copy, S sobe ao header
             const headerFly = ease(clamp01((p - flyAt) / 0.14));
             const handoff = ease(clamp01((headerFly - 0.78) / 0.22));
