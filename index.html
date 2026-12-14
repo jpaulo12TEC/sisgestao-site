@@ -8,7 +8,9 @@
       content="Sistemas, sites e apps sob medida para o seu negócio. A SisGestão entrega tecnologia personalizada — da operação ao digital — para a equipe usar de verdade."
     />
     <meta name="theme-color" content="#F8FAFC" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.sistemaegestao.com.br/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.sistemaegestao.com.br/sitemap.xml" />
 
     <link rel="icon" type="image/png" sizes="48x48" href="https://www.sistemaegestao.com.br/favicon-48.png?v=2" />
     <link rel="icon" type="image/png" sizes="96x96" href="https://www.sistemaegestao.com.br/favicon-96.png?v=2" />
@@ -47,24 +49,60 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "SisGestão",
-        "alternateName": "SISgestão",
-        "legalName": "JOAO PAULO SANTANA MELO",
-        "url": "https://www.sistemaegestao.com.br",
-        "email": "sisgestao@outlook.com",
-        "taxID": "67.668.082/0001-18",
-        "description": "Sistemas, sites e apps sob medida. Tecnologia personalizada da operação ao digital.",
-        "logo": "https://www.sistemaegestao.com.br/favicon-512.png?v=2",
-        "sameAs": ["https://instagram.com/sisgestaosoft"],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "PC Deputado Pedro Barreto de Andrade, n. 370, Farolandia",
-          "addressLocality": "Aracaju",
-          "addressRegion": "SE",
-          "postalCode": "49030-220",
-          "addressCountry": "BR"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.sistemaegestao.com.br/#organization",
+            "name": "SisGestão",
+            "alternateName": "SISgestão",
+            "legalName": "JOAO PAULO SANTANA MELO",
+            "url": "https://www.sistemaegestao.com.br",
+            "email": "sisgestao@outlook.com",
+            "taxID": "67.668.082/0001-18",
+            "description": "Sistemas, sites e apps sob medida. Tecnologia personalizada da operação ao digital.",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.sistemaegestao.com.br/favicon-512.png?v=2",
+              "width": 512,
+              "height": 512
+            },
+            "sameAs": ["https://instagram.com/sisgestaosoft"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "PC Deputado Pedro Barreto de Andrade, n. 370, Farolandia",
+              "addressLocality": "Aracaju",
+              "addressRegion": "SE",
+              "postalCode": "49030-220",
+              "addressCountry": "BR"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "telephone": "+55-79-99610-1392",
+              "email": "sisgestao@outlook.com",
+              "areaServed": "BR",
+              "availableLanguage": ["pt-BR"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sistemaegestao.com.br/#website",
+            "url": "https://www.sistemaegestao.com.br",
+            "name": "SisGestão",
+            "description": "Tecnologia sob medida para o seu negócio. Sistemas, sites e apps personalizados.",
+            "publisher": { "@id": "https://www.sistemaegestao.com.br/#organization" },
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.sistemaegestao.com.br/#webpage",
+            "url": "https://www.sistemaegestao.com.br/",
+            "name": "SisGestão | Tecnologia sob medida para o seu negócio",
+            "isPartOf": { "@id": "https://www.sistemaegestao.com.br/#website" },
+            "about": { "@id": "https://www.sistemaegestao.com.br/#organization" },
+            "inLanguage": "pt-BR"
+          }
+        ]
       }
     </script>
   </head>
