@@ -6,7 +6,9 @@ import MethodSection from "./MethodSection.jsx";
 import TechVeil from "./components/TechVeil.jsx";
 import PrivacyPage from "./PrivacyPage.jsx";
 import TermsPage from "./TermsPage.jsx";
+import AracajuPage from "./AracajuPage.jsx";
 import { useStoryMotion } from "./hooks/useStoryMotion.js";
+import { setDocumentMeta } from "./setDocumentMeta.js";
 
 const WA = {
   geral: whatsappLink("Olá, quero conversar com a SisGestão sobre tecnologia personalizada."),
@@ -81,7 +83,12 @@ function HomePage() {
   useStoryMotion();
 
   useEffect(() => {
-    document.title = `${COMPANY.brand} | Tecnologia personalizada para o seu negócio`;
+    setDocumentMeta({
+      title: "SisGestão | Software sob medida em Aracaju",
+      description:
+        "SisGestão em Aracaju/SE: sistemas, sites e apps sob medida. Tecnologia personalizada da operação ao digital — atendimento local e remoto no Brasil.",
+      canonical: `${COMPANY.domain}/`,
+    });
     if (window.location.hash) return;
     window.scrollTo(0, 0);
   }, []);
@@ -543,6 +550,8 @@ function HomePage() {
                 </a>
               </div>
               <p className="closing__meta">
+                {COMPANY.cityLine}
+                <span aria-hidden="true"> · </span>
                 {COMPANY.phoneDisplay}
                 <span aria-hidden="true"> · </span>
                 <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
@@ -570,6 +579,10 @@ export default function App() {
 
   if (pathname === "/termos") {
     return <TermsPage />;
+  }
+
+  if (pathname === "/aracaju") {
+    return <AracajuPage />;
   }
 
   return <HomePage />;
